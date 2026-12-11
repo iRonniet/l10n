@@ -1,0 +1,365 @@
+:root {
+  --achtergrond: #f6f1e8;
+  --papier: #fdfaf4;
+  --inkt: #2e2820;
+  --inkt-zacht: #6d6353;
+  --lijn: #e3d9c8;
+  --accent: #7a5c44;
+  --accent-zacht: #efe6d8;
+  --hart: #b3564d;
+  --schaduw: 0 1px 2px rgba(46, 40, 32, .06), 0 8px 24px rgba(46, 40, 32, .07);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --achtergrond: #191613;
+    --papier: #211d18;
+    --inkt: #e9e1d3;
+    --inkt-zacht: #a2988a;
+    --lijn: #353026;
+    --accent: #c9a887;
+    --accent-zacht: #2c261e;
+    --hart: #d47f75;
+    --schaduw: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .25);
+  }
+  body { color-scheme: dark; }
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+body {
+  background: var(--achtergrond);
+  color: var(--inkt);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.5;
+}
+
+.app {
+  max-width: 44rem;
+  margin: 0 auto;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding: 0 1rem calc(env(safe-area-inset-bottom, 0px) + .5rem);
+}
+
+/* ---------- bovenbalk ---------- */
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  padding: .9rem .2rem .4rem;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: linear-gradient(var(--achtergrond) 75%, transparent);
+}
+
+.wordmark {
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: .04em;
+  margin: 0;
+  color: var(--inkt-zacht);
+}
+
+.icon-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--inkt-zacht);
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background .15s ease, color .15s ease;
+}
+
+.icon-btn:hover { background: var(--accent-zacht); }
+.icon-btn svg {
+  width: 1.4rem;
+  height: 1.4rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.icon-btn.heart svg { fill: none; }
+.icon-btn.heart[aria-pressed="true"] { color: var(--hart); }
+.icon-btn.heart[aria-pressed="true"] svg { fill: currentColor; stroke: currentColor; }
+
+/* ---------- dagweergave ---------- */
+
+.view {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.view[hidden] { display: none; }
+
+.dag {
+  background: var(--papier);
+  border: 1px solid var(--lijn);
+  border-radius: 1.1rem;
+  box-shadow: var(--schaduw);
+  padding: clamp(1.4rem, 4vw, 2.6rem);
+  margin: .6rem 0 1rem;
+  flex: 1;
+}
+
+.dag-label {
+  margin: 0 0 .15rem;
+  font-size: .78rem;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--inkt-zacht);
+}
+
+.dag-titel {
+  margin: 0 0 1.4rem;
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  font-size: clamp(1.7rem, 5vw, 2.3rem);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.citaat {
+  margin: 0 0 1.5rem;
+  padding: 0 0 1.4rem;
+  border-bottom: 1px solid var(--lijn);
+}
+
+.citaat p {
+  margin: 0 0 .55rem;
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  font-style: italic;
+  font-size: 1.13rem;
+  line-height: 1.55;
+  color: var(--accent);
+}
+
+.citaat footer {
+  font-size: .86rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--inkt-zacht);
+}
+
+.tekst p {
+  margin: 0 0 1.05rem;
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  font-size: 1.08rem;
+  line-height: 1.72;
+}
+
+.tekst p:last-child { margin-bottom: 0; }
+
+.voornemen {
+  margin-top: 1.6rem;
+  padding: 1.1rem 1.25rem;
+  background: var(--accent-zacht);
+  border-radius: .8rem;
+}
+
+.voornemen-label {
+  margin: 0 0 .3rem;
+  font-size: .74rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.voornemen p:last-child {
+  margin: 0;
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  font-size: 1.04rem;
+  line-height: 1.6;
+}
+
+.melding {
+  margin: 1rem 0 0;
+  text-align: center;
+  color: var(--inkt-zacht);
+  font-style: italic;
+}
+
+/* ---------- navigatiebalk ---------- */
+
+.balk {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  padding: .5rem 0 .6rem;
+  position: sticky;
+  bottom: 0;
+  background: linear-gradient(transparent, var(--achtergrond) 35%);
+}
+
+.nav-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--inkt-zacht);
+  font: inherit;
+  font-size: .92rem;
+  display: flex;
+  align-items: center;
+  gap: .15rem;
+  padding: .55rem .7rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background .15s ease;
+}
+
+.nav-btn:hover { background: var(--accent-zacht); color: var(--inkt); }
+.nav-btn svg {
+  width: 1.15rem;
+  height: 1.15rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.nav-vandaag {
+  appearance: none;
+  border: 1px solid var(--lijn);
+  background: var(--papier);
+  color: var(--inkt);
+  font: inherit;
+  font-size: .9rem;
+  font-weight: 600;
+  padding: .5rem 1.2rem;
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: var(--schaduw);
+  transition: transform .1s ease;
+}
+
+.nav-vandaag:active { transform: scale(.96); }
+
+/* ---------- overzicht ---------- */
+
+.lijst {
+  flex: 1;
+  padding: .6rem 0 1rem;
+}
+
+.lijst-titel {
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  font-size: 1.5rem;
+  font-weight: 500;
+  margin: .4rem 0 1rem;
+}
+
+.filters {
+  display: flex;
+  gap: .5rem;
+  margin-bottom: 1.1rem;
+}
+
+.chip {
+  appearance: none;
+  border: 1px solid var(--lijn);
+  background: var(--papier);
+  color: var(--inkt-zacht);
+  font: inherit;
+  font-size: .88rem;
+  padding: .4rem 1rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all .15s ease;
+}
+
+.chip.actief {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+@media (prefers-color-scheme: dark) {
+  .chip.actief { color: #191613; }
+}
+
+.maand-kop {
+  margin: 1.4rem 0 .5rem;
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--inkt-zacht);
+}
+
+.maand-kop:first-child { margin-top: 0; }
+
+.dag-item {
+  appearance: none;
+  border: none;
+  background: transparent;
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  display: flex;
+  align-items: baseline;
+  gap: .8rem;
+  padding: .55rem .6rem;
+  border-radius: .6rem;
+  cursor: pointer;
+  transition: background .12s ease;
+}
+
+.dag-item:hover { background: var(--accent-zacht); }
+
+.dag-item .datum {
+  flex: 0 0 6.2rem;
+  font-size: .92rem;
+  font-weight: 600;
+}
+
+.dag-item .fragment {
+  flex: 1;
+  min-width: 0;
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  font-size: .92rem;
+  color: var(--inkt-zacht);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dag-item .mini-hart {
+  flex: 0 0 auto;
+  color: var(--hart);
+  font-size: .85rem;
+}
+
+.dag-item.huidig .datum { color: var(--accent); }
+
+.lijst-leeg {
+  color: var(--inkt-zacht);
+  font-style: italic;
+  padding: .6rem;
+}
+
+@media (min-width: 40rem) {
+  .dag-item .datum { flex-basis: 8rem; }
+}
