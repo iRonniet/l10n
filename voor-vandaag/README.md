@@ -34,7 +34,7 @@ Voor installatie als PWA en de service worker is HTTPS vereist (behalve op
 | `index.html` | App-shell met dagweergave, overzicht en navigatiebalk |
 | `styles.css` | Opmaak, licht/donker thema, rustige typografie |
 | `app.js` | Logica: vandaag bepalen, bladeren, favorieten, overzicht |
-| `data/voor-vandaag.json` | 358 dagen: `datum` (MM-DD), `titel`, `tekst`, plus `citaat`, `auteur` en `voornemen` |
+| `data/voor-vandaag.json` | 366 dagen: `datum` (MM-DD), `titel`, `tekst`, plus `citaat`, `auteur` en `voornemen` |
 | `manifest.webmanifest` | PWA-manifest |
 | `sw.js` | Service worker (cache-first, offline) |
 | `icons/` | App-iconen (192/512, maskable, apple-touch) |
@@ -51,8 +51,7 @@ Na een nieuwe parsingsronde de versie in `sw.js` verhogen
 
 ## Kanttekeningen bij de data
 
-- Het document bevat **358 van de 365 dagen**: voor 1–6, 8 en 10 augustus staat
-  geen tekst in het bronmateriaal. De app toont dan een vriendelijke melding;
-  bladeren kan gewoon verder.
-- 29 februari zit in de data; in niet-schrikkeljaren toont de app die dag op
-  28 februari.
+- Het document bevat alle **366 dagen** (inclusief 29 februari). Enkele dagen
+  staan in het bronmateriaal met afgekorte maand (“1 aug”); de parser
+  normaliseert deze naar de volledige maandnaam.
+- In niet-schrikkeljaren toont de app 29 februari op 28 februari.

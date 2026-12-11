@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE_NAAM = 'voor-vandaag-v1';
+const CACHE_NAAM = 'voor-vandaag-v2';
 const BRONNEN = [
   './',
   './index.html',

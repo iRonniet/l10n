@@ -17,12 +17,15 @@ import zipfile
 MONTHS = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli',
           'augustus', 'september', 'oktober', 'november', 'december']
 MONTH_NUM = {m: i + 1 for i, m in enumerate(MONTHS)}
+# 'aug' komt in het document ook afgekort voor (bijv. "1 aug, Voor Vandaag (OA)")
+MONTH_ALIASES = {'aug': 'augustus'}
+SEPARATOR_RE = re.compile(r'^[-\u2013\u2014\s]+$')
 HEAD_RE = re.compile(
-    r'^\s*(\d{1,2})\s+(' + '|'.join(MONTHS) + r')\s*,\s*Voor Vandaag(?:\s*\(OA\))?\s*',
+    r'^\s*(\d{1,2})\s+(' + '|'.join(MONTHS + list(MONTH_ALIASES)) + r')\s*,\s*Voor Vandaag(?:\s*\(OA\))?\s*',
     re.I)
 VD_RE = re.compile(r'voor\s+vandaag\s*:', re.I)
 NAME_RE = re.compile(
-    r"^(?:\(auteur onbekend\)|[A-Z][A-Za-z'’\-\.]+(?: [A-Z][A-Za-z'’\-\.]+){0,3})\.?$")
+    r"^(?:\(auteur onbekend\)|[A-Z][\w'’\-\.]+(?: [A-Z][\w'’\-\.]+){0,3})\.?$")
 
 # Dagen waar de auteursnaam zonder streepje midden in een alinea staat.
 # datum -> (citaat, auteur, begin van de lopende tekst)
@@ -51,6 +54,8 @@ FIXUPS = {
               None, 'Vertrouwen hebben in dit programma'),
     '08-26': ('De honden blaffen, maar de karavaan gaat voort.',
               'Arabisch spreekwoord', 'Klachten; ik heb er een heleboel'),
+    '08-20': ('Het hart bezit een natuurlijk goed fatsoen; een eigenschap verwant aan liefde. Het is de bron van de puurste barmhartigheid in het uiterlijke gedrag.',
+              'Johan Wolfgang van Goethe', 'Hoffelijkheid van het hart mag afstandelijk lijken'),
 }
 
 
@@ -65,6 +70,8 @@ def paragraph_text(par):
 
 
 def clean(s):
+    if SEPARATOR_RE.match(s):
+        return ''
     s = s.replace('\u00a0', ' ')
     return re.sub(r'[ \t]+', ' ', s).strip()
 
@@ -78,7 +85,8 @@ def split_days(xml):
             s = line.strip()
             if first and HEAD_RE.match(s):
                 m = HEAD_RE.match(s)
-                d, mo = int(m.group(1)), m.group(2).lower()
+                mo = MONTH_ALIASES.get(m.group(2).lower(), m.group(2).lower())
+                d, mo = int(m.group(1)), mo
                 rest = s[m.end():].strip()
                 current = {'d': d, 'm': mo, 'lines': [rest] if rest else []}
                 days.append(current)
@@ -94,27 +102,26 @@ def parse_day(day):
         lines.pop(0)
 
     citaat, auteur = None, None
-    qbuf, idx = [], 0
-    for idx, line in enumerate(lines[:10]):
+    qbuf = []
+    split_at = None
+    for i, line in enumerate(lines[:12]):
         if not line:
             continue
         dm = re.match(r'^[-\u2013\u2014]\s*(.+?)\s*$', line)
         if dm and qbuf:
             auteur = dm.group(1).strip(' .')
-            idx += 1
+            split_at = i + 1
             break
         if qbuf and len(line) < 45 and NAME_RE.match(line):
             auteur = None if 'onbekend' in line.lower() else line.strip(' .')
-            idx += 1
+            split_at = i + 1
             break
         if VD_RE.search(line):
             break
         qbuf.append(line)
-    else:
-        idx = 0
-    if qbuf and (auteur or idx > 0):
+    if split_at is not None and qbuf:
         citaat = ' '.join(qbuf)
-        lines = lines[idx:]
+        lines = lines[split_at:]
 
     voornemen = None
     body = []
@@ -149,6 +156,8 @@ def parse_day(day):
             if body_start and not merged.startswith(body_start):
                 pos = merged.find(body_start)
                 merged = merged[pos:] if pos >= 0 else merged
+        elif body_start and body_start in merged:
+            merged = merged[merged.index(body_start):]
         citaat, auteur = fixed_citaat, fixed_auteur
         paragraphs = [p for p in merged.split('\n\n') if p]
 
