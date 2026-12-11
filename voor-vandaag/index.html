@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Voor Vandaag</title>
+  <meta name="description" content="Elke dag een inspirerende tekst – Voor Vandaag (OA)">
+  <meta name="theme-color" content="#f6f1e8">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Voor Vandaag">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <button id="btn-overzicht" class="icon-btn" aria-label="Overzicht van alle dagen" title="Overzicht">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <h1 class="wordmark">Voor Vandaag</h1>
+      <button id="btn-favoriet" class="icon-btn heart" aria-label="Bewaar deze dag bij favorieten" aria-pressed="false" title="Favoriet">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="heart-path" d="M12 21s-7.5-4.7-10-9.3C.4 8.9 2 5.5 5.2 5.1c1.9-.2 3.7.8 4.8 2.4h4c1.1-1.6 2.9-2.6 4.8-2.4C22 5.5 23.6 8.9 22 11.7 19.5 16.3 12 21 12 21z"/></svg>
+      </button>
+    </header>
+
+    <main id="view-dag" class="view">
+      <article class="dag">
+        <p class="dag-label" id="dag-label"></p>
+        <h2 class="dag-titel" id="dag-titel"></h2>
+
+        <blockquote class="citaat" id="citaat" hidden>
+          <p id="citaat-tekst"></p>
+          <footer id="citaat-auteur" hidden></footer>
+        </blockquote>
+
+        <div class="tekst" id="dag-tekst"></div>
+
+        <aside class="voornemen" id="voornemen" hidden>
+          <p class="voornemen-label">Voor vandaag</p>
+          <p id="voornemen-tekst"></p>
+        </aside>
+
+        <p class="melding" id="melding" hidden>
+          Voor deze dag is geen tekst in het bronmateriaal opgenomen.
+          Blader met de pijlen naar een andere dag.
+        </p>
+      </article>
+    </main>
+
+    <main id="view-lijst" class="view" hidden>
+      <section class="lijst">
+        <h2 class="lijst-titel">Alle dagen</h2>
+        <div class="filters" role="tablist" aria-label="Filter">
+          <button id="filter-alle" class="chip actief" role="tab" aria-selected="true">Alle dagen</button>
+          <button id="filter-favorieten" class="chip" role="tab" aria-selected="false">Favorieten</button>
+        </div>
+        <div id="lijst-inhoud"></div>
+      </section>
+    </main>
+
+    <nav class="balk" aria-label="Dagnavigatie">
+      <button id="btn-gisteren" class="nav-btn" aria-label="Vorige dag">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        <span>Gisteren</span>
+      </button>
+      <button id="btn-vandaag" class="nav-vandaag">Vandaag</button>
+      <button id="btn-morgen" class="nav-btn" aria-label="Volgende dag">
+        <span>Morgen</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+    </nav>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
